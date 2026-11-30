@@ -69,4 +69,4 @@ Two tables are added to the Content Service database:
 
 ## 6. Cost note
 
-Domain overviews and SERP pulls are DataForSEO calls through OpenSEO. Monthly gap analysis for 6 domains plus about 40 article SERP studies is included in the "rank tracking and monthly research" line of the cost estimate; it will be re-measured after the first month.
+DataForSEO is not used (decision 0004). Top results come from Claude web search (about $0.01 per search, on the Anthropic key) and pages are read directly; keyword ideas come from Google Autocomplete. There are no search volume, difficulty or competitor-ranking numbers, so the monthly gap analysis compares topics and page coverage rather than traffic.

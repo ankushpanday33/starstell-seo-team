@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 1. **Shared once:** research, competitor study, brief, StarsTell bot answers, fact check. Facts are checked once, in a language-neutral claims list.
-2. **Keywords per language:** each language gets its own keyword research. People search "sade sati ke upay" in Hindi and Hinglish, not a translation of "sade sati remedies". [Assumption] DataForSEO covers Hindi well; coverage for Marathi, Tamil, Telugu and Bengali will be checked in Phase 1, with Google autocomplete and Search Console as fallback.
+2. **Keywords per language:** each language gets its own keyword research. People search "sade sati ke upay" in Hindi and Hinglish, not a translation of "sade sati remedies". Keyword ideas come from Google Autocomplete in each language and, once pages are live, from Search Console; there are no search volume numbers (decision 0004).
 3. **Written natively per language:** one Language Writer per language writes from the brief and the verified claims, using local terms, examples and festival context (for example Durga Puja context in Bengali, Pongal in Tamil).
 4. **Humanize pass per language:** see [humanizing.md](humanizing.md).
 5. **Claim check per language:** the Fact Checking agent confirms each version says only what the verified claims say. Nothing is added, dropped in meaning or softened into a guarantee.

@@ -11,7 +11,7 @@ An AI SEO and content marketing department for StarsTell. Fifteen specialised AI
 | Component | Role | Source |
 |---|---|---|
 | [Paperclip](https://github.com/paperclipai/paperclip) | Org chart, tasks, approval stages, budgets, routines, secrets, activity log | MIT, self-hosted |
-| [OpenSEO](https://github.com/every-app/open-seo) | Keywords, SERPs, competitors, backlinks, rank tracking, Search Console, GA4, AI visibility (MCP) | MIT, self-hosted, DataForSEO pay per call |
+| [OpenSEO](https://github.com/every-app/open-seo) | Search Console and GA4 for our own pages (MCP). No DataForSEO: keyword ideas come from Google Autocomplete and competitor research from Claude web search | MIT, self-hosted, no SEO data key |
 | StarsTell Content Service | Bot adapters, article store, claims, CMS publish gate, cost ledger, dashboard | Built in this repo |
 | PostgreSQL | One instance, three databases | Self-hosted or managed |
 | [crewAI](https://github.com/crewAIInc/crewAI) | Runs the 17-agent blog pipeline: order, loops, parallel work, code guardrails | MIT, Python library, pinned 1.15.44 |
@@ -73,7 +73,6 @@ cp .env.example .env
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` | Phase 1 | Runs the Claude agents through Paperclip | console.anthropic.com > API keys |
 | `DATABASE_URL` | Phase 1 | PostgreSQL for the Content Service | Your Postgres server or managed database |
-| `DATAFORSEO_API_KEY` | Phase 1 | Keyword, SERP, competitor and rank data for OpenSEO (pay per call) | dataforseo.com > API access |
 | `AUTH_MODE` | Phase 1 | OpenSEO sign-in mode; `password` for a self-hosted Docker install | Set it yourself |
 | `BETTER_AUTH_SECRET` | Phase 1 | OpenSEO session secret, also encrypts stored Google tokens (32+ random characters) | Generate it yourself |
 | `BETTER_AUTH_URL` | Phase 1 | Public URL of the OpenSEO install | Your hosting |

@@ -64,4 +64,5 @@ Tick items as they arrive.
 - [ ] StarsTell site items for the weekly score run: About page, Wikidata entry, official social profile URLs (for `sameAs`)
 - [ ] PageSpeed Insights API key for the score gate
 - [ ] Budget cap for 280 pages a month (estimate $810 to $980 a month)
-- [ ] Anthropic API account and DataForSEO account: existing or new
+- [ ] Anthropic API account: existing or new
+- [x] DataForSEO: not used (decision 0004)

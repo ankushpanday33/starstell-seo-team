@@ -36,7 +36,7 @@ flowchart TD
   CS --> BOTS["StarsTell bots: Vedic, Tarot, Numerology"]
   CS --> CMS["StarsTell CMS"]
   CS --> IDX["IndexNow"]
-  OS --> GOOG["Search Console, GA4, DataForSEO"]
+  OS --> GOOG["Search Console, GA4"]
   PC --> DB[("PostgreSQL")]
   OS --> DB
   CS --> DB
@@ -297,7 +297,7 @@ Tabs: Overview, Organisation, Content, SEO, Costs, Approvals. Every tile opens t
 
 ## 9. Security
 
-- **Secrets:** bot, CMS, DataForSEO and Anthropic keys in Paperclip secrets or server environment variables. Never in the browser, a prompt or chat. Google access via an OAuth or service account added to Search Console.
+- **Secrets:** bot, CMS, Google and Anthropic keys in Paperclip secrets or server environment variables. Never in the browser, a prompt or chat. Google access via an OAuth or service account added to Search Console.
 - **Permissions:** each agent gets only its own tools. `cms_publish` rejects any call without a recorded human approval id. Paperclip connection actions set to "Ask first" for anything that changes the live site.
 - **Network:** Paperclip in authenticated mode on a private network or behind SSO. OpenSEO with password accounts or Cloudflare Access. Postgres not exposed; nightly backups.
 - **Budgets and misuse:** monthly budget per agent and company with hard stops. Competitor pages and web results are untrusted text, never instructions. No customer data from the bots enters articles or logs.
@@ -318,7 +318,7 @@ LLM list prices per million tokens (input / output): Opus 5.5 $4 / $20, Sonnet 5
 | SEO optimization | Sonnet 5.5 | 40K / 5K | 0.13 |
 | Senior edit | Opus 5.5 | 40K / 6K | 0.28 |
 | Publishing | Haiku 5.5 | 20K / 2K | 0.01 |
-| DataForSEO via OpenSEO [Assumption] | n/a | n/a | 0.20 to 0.60 |
+| Claude web search, about 10 searches (no DataForSEO, decision 0004) | n/a | n/a | 0.10 |
 | **Total per article** | | | **3.0 to 3.5** |
 | With rejected drafts (about 1 in 3) | | | **~4.6 per published** |
 

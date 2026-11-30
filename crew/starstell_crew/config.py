@@ -19,8 +19,7 @@ MODELS = {
 LANGUAGES = [("hi", "Hindi"), ("hi-Latn", "Hinglish"), ("mr", "Marathi"),
              ("ta", "Tamil"), ("te", "Telugu"), ("bn", "Bengali")]
 
-# OpenSEO's MCP endpoint, when self-hosted. Without it the research agents work from their own knowledge
-# and say so in their output.
+# OpenSEO's MCP endpoint, used for Search Console and GA4 on our own pages (no DataForSEO, decision 0004).
 OPENSEO_MCP_URL = os.environ.get("OPENSEO_MCP_URL")
 OPENSEO_MCP_TOKEN = os.environ.get("OPENSEO_MCP_TOKEN")
 

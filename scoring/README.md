@@ -46,7 +46,7 @@ Exit code `0` passed, `1` blocked, `2` could not score (also blocks).
 | `STARSTELL_MIN_COVERAGE` | `0.45` | Minimum share of a pillar's criteria that must be measured |
 | `STARSTELL_PREVIEW_HOSTS` | `127.0.0.1` | Private hosts the gate may score |
 
-Optional Seryvon keys that raise coverage: `PSI_API_KEY` (Core Web Vitals), `GSC_SERVICE_ACCOUNT` (Search Console), `OPENAI_API_KEY` / `GEMINI_API_KEY` / `PERPLEXITY_API_KEY` / `ANTHROPIC_API_KEY` (AI citation tracking, GEO), `DATAFORSEO_API_KEY` (authority). See the main README's credentials table.
+Optional Seryvon keys that raise coverage: `PSI_API_KEY` (Core Web Vitals), `GSC_SERVICE_ACCOUNT` (Search Console), `OPENAI_API_KEY` / `GEMINI_API_KEY` / `PERPLEXITY_API_KEY` / `ANTHROPIC_API_KEY` (AI citation tracking, GEO). See the main README's credentials table.
 
 ## Proof on the life path 7 example
 

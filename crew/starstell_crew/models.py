@@ -16,7 +16,7 @@ class Keyword(BaseModel):
 class KeywordPlan(BaseModel):
     primary: dict[str, str] = Field(description="Primary keyword per language code: en, hi, hi-Latn, mr, ta, te, bn")
     secondary: list[Keyword] = []
-    data_source: str = Field(description="'OpenSEO' or 'model knowledge, no volumes'")
+    data_source: str = Field(description="Where the ideas came from, e.g. 'Google Autocomplete (no volumes)'")
 
 
 class Competitor(BaseModel):

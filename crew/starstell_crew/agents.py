@@ -4,7 +4,7 @@ from __future__ import annotations
 from crewai import LLM, Agent
 
 from .config import LANGUAGES, MODELS, OPENSEO_MCP_TOKEN, OPENSEO_MCP_URL, brand_rules
-from .tools import bot_tool
+from .tools import GoogleAutocomplete, ReadPage, WebSearch, bot_tool
 
 _llms: dict[str, LLM] = {}
 
@@ -32,11 +32,14 @@ def build_team() -> dict[str, Agent]:
     seo_data = _openseo()
     team = {
         "keyword": _agent("Keyword Research", "Find the primary keyword per language and the long-tail around it.",
-                          "You research what people in India actually type, in English, Hindi, Hinglish and regional languages. "
-                          "If OpenSEO tools are available use them; otherwise say 'model knowledge, no volumes'.", "sonnet", mcps=seo_data),
+                          "You research what people in India actually type, in English, Hindi, Hinglish and regional languages, "
+                          "using Google Autocomplete in each language. There are no search volumes (no DataForSEO): rank ideas by "
+                          "how often they appear across autocomplete seeds and by fit with StarsTell. Use Search Console tools, when "
+                          "available, for pages already live.", "sonnet", mcps=seo_data, tools=[GoogleAutocomplete()]),
         "competitor": _agent("Competitor Intel", "Study the pages ranking today and find what they all miss.",
                              "You read AstroTalk, AstroSage, Astroyogi, InstaAstro, AstroTak and the top 10. You never copy their text; "
-                             "you report structure, gaps and errors.", "sonnet", mcps=seo_data),
+                             "you report structure, gaps and errors. Find the top results with web search, then read each page.",
+                             "sonnet", tools=[WebSearch(), ReadPage()]),
         "brief": _agent("Content Brief", "Turn research into a brief a writer can follow without guessing.",
                         "You name one persona, an H2 outline, FAQs from People Also Ask, a length target and what to avoid.", "sonnet"),
         "vedic": _agent("Vedic Research", "Get accurate Vedic astrology knowledge for the article.",
