@@ -60,6 +60,12 @@ cd crew && python -m starstell_crew.run produce --task ST-144 --topic "Life path
 cd crew && python -m starstell_crew.run publish --task ST-144 --approval-id <paperclip approval id>
 ```
 
+Plan the content calendar around the Hindu calendar, Western and Indian holidays and zodiac seasons ([docs/content-calendar.md](../docs/content-calendar.md)); two more agents, Vedic Calendar Research and Content Strategist, do this:
+
+```bash
+cd crew && python -m starstell_crew.run calendar --start 2027-10 --months 3
+```
+
 Tests (no model calls; runs the real score gate too when `SERYVON_PYTHON` is set):
 
 ```bash

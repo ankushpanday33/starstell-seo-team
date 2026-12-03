@@ -6,12 +6,12 @@ An AI SEO and content marketing department for StarsTell. Fifteen specialised AI
 
 ## The stack in one line
 
-**Paperclip** runs the team, free sources supply search data (Google Autocomplete, DuckDuckGo search, Search Console), one **StarsTell Content Service** (built here) connects the bots and the CMS, and **PostgreSQL** stores it all. CrawlSEO is deferred to Phase 4. n8n and OpenSEO are not used ([decision 0005](docs/decisions/0005-fewer-keys.md)).
+**Paperclip** runs the team, free sources supply search data (Google Autocomplete, AI web search with Gemini, Search Console), one **StarsTell Content Service** (built here) connects the bots and the CMS, and **PostgreSQL** stores it all. CrawlSEO is deferred to Phase 4. n8n and OpenSEO are not used ([decision 0005](docs/decisions/0005-fewer-keys.md)).
 
 | Component | Role | Source |
 |---|---|---|
 | [Paperclip](https://github.com/paperclipai/paperclip) | Org chart, tasks, approval stages, budgets, routines, secrets, activity log | MIT, self-hosted |
-| Free research tools | Keyword ideas from Google Autocomplete, web search through [ddgs](https://pypi.org/project/ddgs/) (DuckDuckGo), page reader, Search Console with a service account | No SEO data key, no search key |
+| Free research tools | Keyword ideas from Google Autocomplete, AI web search with Gemini and Google Search (free tier), DuckDuckGo as fallback, page reader, Search Console with a service account | No SEO data key; one Gemini key |
 | StarsTell Content Service | Bot adapters, article store, claims, CMS publish gate, cost ledger, dashboard | Built in this repo |
 | PostgreSQL | One instance, three databases | Self-hosted or managed |
 | [crewAI](https://github.com/crewAIInc/crewAI) | Runs the 17-agent blog pipeline: order, loops, parallel work, code guardrails | MIT, Python library, pinned 1.15.44 |
@@ -47,6 +47,14 @@ Then open http://127.0.0.1:8090/office/STAR-7EAM. Already cloned without submodu
 cd crew && python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology --dry-run
 ```
 
+## Content calendar
+
+The team also plans what to publish when: Hindu festivals and vrats, astro events, Western and Indian holidays, zodiac seasons and evergreen topics, with posts going live early enough to rank. Hindu dates are always marked for SME confirmation. See [docs/content-calendar.md](docs/content-calendar.md).
+
+```bash
+cd crew && python -m starstell_crew.run calendar --start 2027-10 --months 3 --dry-run
+```
+
 ## Score gate: 90+ or it does not publish
 
 Every draft is scored by [Seryvon](https://github.com/seryvon-com/seryvon) on a private preview page. **SEO, GEO and AEO must each reach 90** or the draft goes back for fixes and never reaches the CMS. See [scoring/README.md](scoring/README.md).
@@ -76,7 +84,8 @@ cp .env.example .env
 | `STARSTELL_VEDIC_API_URL`, `STARSTELL_VEDIC_API_KEY` | Phase 2 | Vedic Astrology bot (placeholder names) | StarsTell team, with the API docs |
 | `STARSTELL_TAROT_API_URL`, `STARSTELL_TAROT_API_KEY` | Phase 2 | Tarot bot (placeholder names) | StarsTell team |
 | `STARSTELL_NUMEROLOGY_API_URL`, `STARSTELL_NUMEROLOGY_API_KEY` | Phase 2 | Numerology bot (placeholder names) | StarsTell team |
-| `GOOGLE_AI_API_KEY`, `OPENAI_API_KEY` | Phase 2 | The two image models tested; only the winner's key stays | Google AI Studio / OpenAI platform |
+| `GEMINI_API_KEY` | Phase 1 | AI web search (Gemini with Google Search, free tier), Google image model test, Seryvon AI citation check. Without it, search falls back to DuckDuckGo | aistudio.google.com > Get API key |
+| `OPENAI_API_KEY` | Phase 2 | The OpenAI image model in the test; dropped if Google's model wins | OpenAI platform |
 | `STARSTELL_CMS_API_URL`, `STARSTELL_CMS_API_KEY` | Phase 3 | Publishing to the StarsTell site (placeholder names) | StarsTell web team, once the CMS is confirmed |
 | `INDEXNOW_KEY` | Phase 3 | Tells search engines about new pages; any random 8 to 128 character string, also served at `/<key>.txt` | Generate it yourself |
 | `GSC_SERVICE_ACCOUNT` | Phase 3 (site run) | Search Console data for the weekly site run and the analyst; the only Google credential | Google Cloud service account added to the Search Console property |

@@ -2,7 +2,7 @@
 
 - Status: Decided by the StarsTell team, 30/11/2026
 - Amends: [0001](0001-stack.md)
-- Amended by: [0005](0005-fewer-keys.md): web search is now free DuckDuckGo, and OpenSEO is dropped
+- Amended by: [0005](0005-fewer-keys.md): web search is now Gemini with Google Search (free tier), and OpenSEO is dropped
 
 ## Decision
 

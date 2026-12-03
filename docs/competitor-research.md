@@ -17,7 +17,7 @@ The list lives in the `competitors` table so the Head of SEO can add or drop dom
 
 ## 2. Monthly: domain-level keyword gap
 
-Owner: Competitor Intelligence agent. Tools: free web search (DuckDuckGo), page reader, Google Autocomplete, our Search Console.
+Owner: Competitor Intelligence agent. Tools: AI web search (Gemini + Google Search), page reader, Google Autocomplete, our Search Console.
 
 1. For each autocomplete topic in Vedic, Tarot and Numerology, search it and note which competitors show in the top 10.
 2. **Topic gap:** topics where at least 2 competitors show in the top 10 and StarsTell has no page (or no Search Console impressions).
@@ -27,7 +27,7 @@ Owner: Competitor Intelligence agent. Tools: free web search (DuckDuckGo), page 
 
 ## 3. Per article: top 10 study
 
-Owner: Competitor Intelligence agent, with Search Intent. Tools: free web search (DuckDuckGo), page reader.
+Owner: Competitor Intelligence agent, with Search Intent. Tools: AI web search (Gemini + Google Search), page reader.
 
 For the article's primary keyword, record for each of the top 10 results:
 
@@ -69,4 +69,4 @@ Two tables are added to the Content Service database:
 
 ## 6. Cost note
 
-DataForSEO is not used (decision 0004). Top results come from free DuckDuckGo search through the ddgs library, no key (decision 0005), and pages are read directly; keyword ideas come from Google Autocomplete. There are no search volume, difficulty or competitor-ranking numbers, so the monthly gap analysis compares topics and page coverage rather than traffic.
+DataForSEO is not used (decision 0004). Top results come from AI web search: Gemini with Google Search on its free tier, DuckDuckGo as fallback (decision 0005), and pages are read directly; keyword ideas come from Google Autocomplete. There are no search volume, difficulty or competitor-ranking numbers, so the monthly gap analysis compares topics and page coverage rather than traffic.

@@ -6,8 +6,8 @@ Fifteen core agents plus 6 Language Writers and a Visual Designer (22 in all), a
 |---|---|---|---|---|---|---|
 | 0 | Head of SEO | Leadership | Opus 5.5 | Search Console read, Content Service read, Paperclip tasks | Monthly plan, approved opportunities, weekly report | Publish, edit drafts |
 | 1 | Keyword Research | SEO Research | Sonnet 5.5 | Google Autocomplete (free), Search Console (service account) | Keyword ideas and clusters, no volumes | Create articles |
-| 2 | Competitor Intelligence | SEO Research | Sonnet 5.5 | Free web search (DuckDuckGo), page reader | Monthly keyword gap vs watched competitors, per-article top 10 study, gap note ([playbook](../docs/competitor-research.md)) | Write content, copy competitor text |
-| 3 | Search Intent | SEO Research | Sonnet 5.5 | Free web search (DuckDuckGo), Google Autocomplete | Format, questions, snippet targets | Write content |
+| 2 | Competitor Intelligence | SEO Research | Sonnet 5.5 | AI web search (Gemini + Google Search), page reader | Monthly keyword gap vs watched competitors, per-article top 10 study, gap note ([playbook](../docs/competitor-research.md)) | Write content, copy competitor text |
+| 3 | Search Intent | SEO Research | Sonnet 5.5 | AI web search (Gemini + Google Search), Google Autocomplete | Format, questions, snippet targets | Write content |
 | 4 | Content Strategist | SEO Research | Opus 5.5 | Content Service clusters and saved keywords | Calendar, pillar map, cannibalization check | Publish |
 | 5 | Vedic Astrology Research | Domain Knowledge | Sonnet 5.5 | `vedic_*` tools only | Logged bot answers, terminology check | Call Tarot or Numerology tools |
 | 6 | Tarot Research | Domain Knowledge | Sonnet 5.5 | `tarot_*` tools only | Logged bot answers, card checks | Call other bots |

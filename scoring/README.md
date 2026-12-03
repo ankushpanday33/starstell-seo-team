@@ -46,7 +46,7 @@ Exit code `0` passed, `1` blocked, `2` could not score (also blocks).
 | `STARSTELL_MIN_COVERAGE` | `0.45` | Minimum share of a pillar's criteria that must be measured |
 | `STARSTELL_PREVIEW_HOSTS` | `127.0.0.1` | Private hosts the gate may score |
 
-The gate runs without extra keys. `GSC_SERVICE_ACCOUNT` adds Search Console to the weekly site run. Seryvon can also take `PSI_API_KEY` (Core Web Vitals) and AI citation keys (`GEMINI_API_KEY`, `PERPLEXITY_API_KEY`) to measure more criteria; we do not use them ([decision 0005](../docs/decisions/0005-fewer-keys.md)), and every example run below passed or failed without them.
+The gate runs without extra keys. `GSC_SERVICE_ACCOUNT` adds Search Console to the weekly site run. `GEMINI_API_KEY` (already set for web search) lets Seryvon check AI citations. Seryvon can also take `PSI_API_KEY` (Core Web Vitals) and `PERPLEXITY_API_KEY`; we do not use them ([decision 0005](../docs/decisions/0005-fewer-keys.md)), and every example run below passed or failed without them.
 
 ## Proof on the life path 7 example
 

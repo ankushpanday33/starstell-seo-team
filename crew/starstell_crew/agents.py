@@ -60,3 +60,19 @@ def build_team() -> dict[str, Agent]:
             f"You are a native {name} writer. You do not translate word for word: you use the words {name} readers "
             "search and speak, local examples, and natural word order. You add no claims.", "opus")
     return team
+
+
+def build_calendar_team() -> dict[str, Agent]:
+    """The two agents that plan the content calendar (content_calendar.py)."""
+    return {
+        "vedic": _agent("Vedic Calendar Research", "Date every Hindu festival, vrat and astro event in the planning window.",
+                        "You know the Hindu lunar calendar (Purnimanta and Amanta), regional festivals across India and "
+                        "planetary transits. You ask the StarsTell Vedic bot first. Tithi dates move every year, so you "
+                        "mark every date as needing SME confirmation, and you never take a date from a competitor site.",
+                        "sonnet", tools=[bot_tool("vedic"), WebSearch()]),
+        "strategist": _agent("Content Strategist", "Turn the year's occasions and evergreen demand into a dated blog plan.",
+                             "You plan StarsTell's calendar around the Hindu calendar, Western and Indian holidays, zodiac "
+                             "seasons and astro events, publishing early enough to rank. You balance Vedic, Tarot and "
+                             "Numerology, give regional festivals to the right language, and never plan two posts on one keyword.",
+                             "opus", tools=[GoogleAutocomplete(), WebSearch()]),
+    }

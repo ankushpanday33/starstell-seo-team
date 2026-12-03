@@ -1,6 +1,7 @@
 """Structured outputs each crew task must return. crewAI validates them (output_pydantic)."""
 from __future__ import annotations
 
+import datetime as dt
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -88,3 +89,41 @@ class ImageSpec(BaseModel):
 
 class ImagePlan(BaseModel):
     images: list[ImageSpec] = Field(min_length=3, max_length=5)
+
+
+# ---------------------------------------------------------------- content calendar
+EventKind = Literal["hindu_festival", "vrat", "astro_event", "western_holiday", "indian_national", "zodiac_season"]
+
+
+class CalendarEvent(BaseModel):
+    name: str
+    date: dt.date
+    kind: EventKind
+    region: str = Field(default="pan-India", description="pan-India, or the state/community that celebrates it")
+    date_source: str = Field(description="Where the date came from, e.g. 'StarsTell Vedic bot' or 'model knowledge, to confirm'")
+    date_confirmed: bool = Field(default=False, description="True only for dates computed from a fixed Gregorian rule")
+
+
+class EventList(BaseModel):
+    events: list[CalendarEvent]
+    not_in_window: list[str] = Field(default=[], description="Checklist festivals that fall outside the window, each as 'name: DD/MM/YYYY'")
+
+
+class CalendarEntry(BaseModel):
+    publish_date: dt.date
+    working_title: str
+    vertical: Literal["vedic", "tarot", "numerology"]
+    format: Literal["festival_guide", "explainer", "how_to", "listicle", "comparison", "seasonal_horoscope"]
+    event: str = Field(default="", description="Name of the event this post is for, exactly as in the event list; empty for evergreen")
+    event_kind: EventKind | Literal["evergreen"] = "evergreen"
+    event_date: dt.date | None = None
+    primary_keyword_en: str
+    lead_language: str = Field(default="en", description="Language that leads: en, hi, hi-Latn, mr, ta, te or bn. All 7 are still written")
+    sme_required: bool = Field(description="True for festival, vrat, panchang, muhurat, remedy and astro-event posts")
+    priority: Literal["high", "medium", "low"]
+    why: str = Field(description="One line: the search demand or occasion behind it")
+
+
+class ContentCalendar(BaseModel):
+    entries: list[CalendarEntry]
+    skipped: list[str] = Field(default=[], description="Events in the window left out on purpose, each as 'name: reason'")

@@ -18,7 +18,7 @@ Labels used below:
 | **CrawlSEO** `crawlseo/crawlseo` | 712 stars, v0.3.6 on 02/11/2026, small team | MIT | Search Console sync, crawler up to 2,000 pages, Core Web Vitals, striking-distance, low-CTR, content-decay and cannibalization reports, webhook and email alerts, read-only MCP. Next.js, Prisma, Postgres | Keyword, backlink and GSC features repeat OpenSEO. Decay and cannibalization reports are its real value | **Phase 4**, only if needed |
 | **n8n** `n8n-io/n8n` | 211,294 stars, n8n@2.48.6 on 19/11/2026 | Sustainable Use License: internal business use allowed, no reselling or hosting for others; `.ee` files need a paid licence | 400+ integrations, webhooks, schedules, AI nodes | Paperclip routines and webhooks already cover scheduling. A second orchestrator means two audit trails | **Not needed** now |
 
-**Why this is the smallest effective stack:** Paperclip already covers tasks, approvals, budgets, scheduling and audit. SEO data comes from free tools: Google Autocomplete, DuckDuckGo search and Search Console (OpenSEO dropped in [decision 0005](decisions/0005-fewer-keys.md)). The only missing piece is a safe connection to StarsTell's bots and CMS, so that is the one service this repo builds.
+**Why this is the smallest effective stack:** Paperclip already covers tasks, approvals, budgets, scheduling and audit. SEO data comes from free tools: Google Autocomplete, AI web search with Gemini (free tier) and Search Console (OpenSEO dropped in [decision 0005](decisions/0005-fewer-keys.md)). The only missing piece is a safe connection to StarsTell's bots and CMS, so that is the one service this repo builds.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TD
   P["People: admins, editors, SME astrologer"] -->|approve, assign, budget| PC["Paperclip: org chart, tasks, approvals, budgets, routines, secrets, activity log"]
   PC -->|wakes agents on tasks and schedules| AG["15 agents (Claude Code runtime)"]
   AG -->|MCP| CS["StarsTell Content Service (built here)"]
-  AG -->|free, no key| WEB["Google Autocomplete, DuckDuckGo search, page fetch"]
+  AG -->|free tier| WEB["Google Autocomplete, Gemini + Google Search, page fetch"]
   AG -->|service account| GOOG["Search Console"]
   CS --> BOTS["StarsTell bots: Vedic, Tarot, Numerology"]
   CS --> CMS["StarsTell CMS"]
@@ -316,7 +316,7 @@ LLM list prices per million tokens (input / output): Opus 5.5 $4 / $20, Sonnet 5
 | SEO optimization | Sonnet 5.5 | 40K / 5K | 0.13 |
 | Senior edit | Opus 5.5 | 40K / 6K | 0.28 |
 | Publishing | Haiku 5.5 | 20K / 2K | 0.01 |
-| Web search, about 10 searches (free DuckDuckGo, decision 0005) | n/a | n/a | 0.00 |
+| Web search, about 10 searches (Gemini free tier, decision 0005) | n/a | n/a | 0.00 |
 | **Total per article** | | | **2.9 to 3.4** |
 | With rejected drafts (about 1 in 3) | | | **~4.6 per published** |
 
