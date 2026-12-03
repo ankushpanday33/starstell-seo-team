@@ -10,7 +10,7 @@ StarsTell wants an AI SEO department of 15 agents that uses its existing Vedic A
 ## Decision
 
 1. **Paperclip** is the management layer: org chart, tasks, approval stages, budgets with hard stops, routines, secrets and activity log are built in. MIT.
-2. **OpenSEO** supplies SEO intelligence over MCP, paid per call through DataForSEO. MIT.
+2. **OpenSEO** supplies SEO intelligence over MCP, paid per call through DataForSEO. MIT. *Amended by [0004](0004-no-dataforseo.md): DataForSEO is not used, so OpenSEO covers Search Console and GA4 only. Then by [0005](0005-fewer-keys.md): OpenSEO is not used; Search Console is read with a service account.*
 3. **StarsTell Content Service** is built in this repo. It is the only component holding bot and CMS credentials, it stores drafts, bot answers and claims, and it blocks publishing without a recorded human approval.
 4. **PostgreSQL**, one instance with separate databases for Paperclip, OpenSEO and the Content Service.
 

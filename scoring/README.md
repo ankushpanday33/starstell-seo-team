@@ -46,7 +46,7 @@ Exit code `0` passed, `1` blocked, `2` could not score (also blocks).
 | `STARSTELL_MIN_COVERAGE` | `0.45` | Minimum share of a pillar's criteria that must be measured |
 | `STARSTELL_PREVIEW_HOSTS` | `127.0.0.1` | Private hosts the gate may score |
 
-Optional Seryvon keys that raise coverage: `PSI_API_KEY` (Core Web Vitals), `GSC_SERVICE_ACCOUNT` (Search Console), `OPENAI_API_KEY` / `GEMINI_API_KEY` / `PERPLEXITY_API_KEY` / `ANTHROPIC_API_KEY` (AI citation tracking, GEO), `DATAFORSEO_API_KEY` (authority). See the main README's credentials table.
+The gate runs without extra keys. `GSC_SERVICE_ACCOUNT` adds Search Console to the weekly site run. `GEMINI_API_KEY` (already set for web search) lets Seryvon check AI citations. Seryvon can also take `PSI_API_KEY` (Core Web Vitals) and `PERPLEXITY_API_KEY`; we do not use them ([decision 0005](../docs/decisions/0005-fewer-keys.md)), and every example run below passed or failed without them.
 
 ## Proof on the life path 7 example
 
@@ -59,4 +59,4 @@ Optional Seryvon keys that raise coverage: `PSI_API_KEY` (Core Web Vitals), `GSC
 
 Fixes that moved English from blocked to passed: a direct-answer first paragraph, a Mulank vs Bhagyank comparison table, `DefinedTermSet` schema, the reviewer's structured credentials, links to outside sources, and complete Twitter card tags. Reports are in [examples/life-path-number-7/scores](../examples/life-path-number-7/scores/).
 
-Known limits: GEO coverage is about 54% until AI citation keys are added; Seryvon's entity-density heuristic reads lower on Devanagari text (Hindi GEO 93.2 for that reason).
+Known limits: GEO coverage is about 54% without AI citation keys (above the 45% minimum); Seryvon's entity-density heuristic reads lower on Devanagari text (Hindi GEO 93.2 for that reason).

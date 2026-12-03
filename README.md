@@ -6,12 +6,12 @@ An AI SEO and content marketing department for StarsTell. Fifteen specialised AI
 
 ## The stack in one line
 
-**Paperclip** runs the team, **OpenSEO** supplies search data, one **StarsTell Content Service** (built here) connects the bots and the CMS, and **PostgreSQL** stores it all. CrawlSEO is deferred to Phase 4. n8n is not used.
+**Paperclip** runs the team, free sources supply search data (Google Autocomplete, AI web search with Gemini, Search Console), one **StarsTell Content Service** (built here) connects the bots and the CMS, and **PostgreSQL** stores it all. CrawlSEO is deferred to Phase 4. n8n and OpenSEO are not used ([decision 0005](docs/decisions/0005-fewer-keys.md)).
 
 | Component | Role | Source |
 |---|---|---|
 | [Paperclip](https://github.com/paperclipai/paperclip) | Org chart, tasks, approval stages, budgets, routines, secrets, activity log | MIT, self-hosted |
-| [OpenSEO](https://github.com/every-app/open-seo) | Keywords, SERPs, competitors, backlinks, rank tracking, Search Console, GA4, AI visibility (MCP) | MIT, self-hosted, DataForSEO pay per call |
+| Free research tools | Keyword ideas from Google Autocomplete, AI web search with Gemini and Google Search (free tier), DuckDuckGo as fallback, page reader, Search Console with a service account | No SEO data key; one Gemini key |
 | StarsTell Content Service | Bot adapters, article store, claims, CMS publish gate, cost ledger, dashboard | Built in this repo |
 | PostgreSQL | One instance, three databases | Self-hosted or managed |
 | [crewAI](https://github.com/crewAIInc/crewAI) | Runs the 17-agent blog pipeline: order, loops, parallel work, code guardrails | MIT, Python library, pinned 1.15.44 |
@@ -47,6 +47,14 @@ Then open http://127.0.0.1:8090/office/STAR-7EAM. Already cloned without submodu
 cd crew && python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology --dry-run
 ```
 
+## Content calendar
+
+The team also plans what to publish when: Hindu festivals and vrats, astro events, Western and Indian holidays, zodiac seasons and evergreen topics, with posts going live early enough to rank. Hindu dates are always marked for SME confirmation. See [docs/content-calendar.md](docs/content-calendar.md).
+
+```bash
+cd crew && python -m starstell_crew.run calendar --start 2027-10 --months 3 --dry-run
+```
+
 ## Score gate: 90+ or it does not publish
 
 Every draft is scored by [Seryvon](https://github.com/seryvon-com/seryvon) on a private preview page. **SEO, GEO and AEO must each reach 90** or the draft goes back for fixes and never reaches the CMS. See [scoring/README.md](scoring/README.md).
@@ -73,23 +81,16 @@ cp .env.example .env
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` | Phase 1 | Runs the Claude agents through Paperclip | console.anthropic.com > API keys |
 | `DATABASE_URL` | Phase 1 | PostgreSQL for the Content Service | Your Postgres server or managed database |
-| `DATAFORSEO_API_KEY` | Phase 1 | Keyword, SERP, competitor and rank data for OpenSEO (pay per call) | dataforseo.com > API access |
-| `AUTH_MODE` | Phase 1 | OpenSEO sign-in mode; `password` for a self-hosted Docker install | Set it yourself |
-| `BETTER_AUTH_SECRET` | Phase 1 | OpenSEO session secret, also encrypts stored Google tokens (32+ random characters) | Generate it yourself |
-| `BETTER_AUTH_URL` | Phase 1 | Public URL of the OpenSEO install | Your hosting |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Phase 1 | Lets OpenSEO read Search Console and GA4 | Google Cloud Console > Credentials > OAuth client; a Search Console owner then grants access |
 | `STARSTELL_VEDIC_API_URL`, `STARSTELL_VEDIC_API_KEY` | Phase 2 | Vedic Astrology bot (placeholder names) | StarsTell team, with the API docs |
 | `STARSTELL_TAROT_API_URL`, `STARSTELL_TAROT_API_KEY` | Phase 2 | Tarot bot (placeholder names) | StarsTell team |
 | `STARSTELL_NUMEROLOGY_API_URL`, `STARSTELL_NUMEROLOGY_API_KEY` | Phase 2 | Numerology bot (placeholder names) | StarsTell team |
-| `GOOGLE_AI_API_KEY`, `OPENAI_API_KEY` | Phase 2 | The two image models tested; only the winner's key stays | Google AI Studio / OpenAI platform |
+| `GEMINI_API_KEY` | Phase 1 | AI web search (Gemini with Google Search, free tier), Google image model test, Seryvon AI citation check. Without it, search falls back to DuckDuckGo | aistudio.google.com > Get API key |
+| `OPENAI_API_KEY` | Phase 2 | The OpenAI image model in the test; dropped if Google's model wins | OpenAI platform |
 | `STARSTELL_CMS_API_URL`, `STARSTELL_CMS_API_KEY` | Phase 3 | Publishing to the StarsTell site (placeholder names) | StarsTell web team, once the CMS is confirmed |
 | `INDEXNOW_KEY` | Phase 3 | Tells search engines about new pages; any random 8 to 128 character string, also served at `/<key>.txt` | Generate it yourself |
-| `PSI_API_KEY` | Phase 1 (score gate) | Core Web Vitals in Seryvon's SEO score | Google Cloud Console > PageSpeed Insights API |
-| `GSC_SERVICE_ACCOUNT` | Phase 3 (site run) | Search Console data in Seryvon's weekly site run | Google Cloud service account added to the Search Console property |
-| `GEMINI_API_KEY`, `PERPLEXITY_API_KEY` | Optional (score gate) | AI citation tracking, raises GEO coverage (Seryvon also uses `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`) | Google AI Studio / Perplexity |
+| `GSC_SERVICE_ACCOUNT` | Phase 3 (site run) | Search Console data for the weekly site run and the analyst; the only Google credential | Google Cloud service account added to the Search Console property |
 | `STARSTELL_SCORE_THRESHOLD`, `STARSTELL_MIN_COVERAGE`, `STARSTELL_PREVIEW_HOSTS` | Score gate | Gate rules; defaults `90`, `0.45`, `127.0.0.1` | Set them yourself |
 | `SERYVON_PYTHON` | Score gate in the crew | Path to the Python that has Seryvon installed | Your server |
-| `OPENSEO_MCP_URL`, `OPENSEO_MCP_TOKEN` | Phase 1 (crew) | Gives the research agents live OpenSEO data over MCP | Your OpenSEO install |
 | `PORT`, `SPEED` | Optional | Port and speed of the agent office visualizer | Defaults: `8090`, `1` |
 
 Variables marked "placeholder" are renamed if the StarsTell API or CMS documentation calls for it. Paperclip itself is set up with `npx paperclipai onboard` and keeps its own configuration.
@@ -116,7 +117,7 @@ agents/                    Agent roster; Paperclip agent and skill definitions g
 context/                   Brand voice, style guide, SEO rules, keyword and link maps read by every agent
 skills/manifest.yaml       Third-party skills pinned to exact commits, mapped to agents
 docs/                      Architecture, decisions, open questions, proposal page
-infra/                     Docker Compose for Paperclip, OpenSEO, Content Service, Postgres (Phase 1)
+infra/                     Docker Compose for Paperclip, Content Service, Postgres (Phase 1)
 integrations/
   vedic/                   Vedic Astrology bot adapter   (blocked: waiting for API docs)
   tarot/                   Tarot bot adapter             (blocked: waiting for API docs)

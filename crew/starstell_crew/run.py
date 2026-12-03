@@ -3,6 +3,7 @@
     python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology
     python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology --dry-run
     python -m starstell_crew.run publish --task ST-144 --approval-id ap_5521
+    python -m starstell_crew.run calendar --start 2027-01 --months 3 [--dry-run]
 
 `produce` runs the flow and stops at human approval; its state is saved to crew/out/<task>.json.
 `publish` refuses to run without a Paperclip approval id and a passed score gate.
@@ -70,6 +71,35 @@ def publish(args) -> int:
     raise NotImplementedError("CMS adapter is written once the StarsTell CMS is confirmed (integrations/cms/README.md)")
 
 
+def calendar(args) -> int:
+    import datetime as dt
+
+    from . import content_calendar as cc
+    start = dt.datetime.strptime(args.start, "%Y-%m").date()
+    first, end, last_event = cc.window(start, args.months)
+    if args.dry_run:
+        print(f"Publish window: {cc.fmt(first)} to {cc.fmt(end)}; events up to {cc.fmt(last_event)}")
+        print(f"Cadence: {cc.BLOGS_PER_MONTH} posts a month; dated posts go live {cc.MIN_LEAD_DAYS}+ days before the day")
+        print("Computed dates (Western, Indian, zodiac):")
+        for e in cc.events_between(first, last_event):
+            print(f"  {cc.fmt(e.date)}  {e.name:<32} {'fixed' if e.date_confirmed else 'approximate'}")
+        print("Hindu festivals the Vedic agent must date (each needs SME confirmation):")
+        print("  " + ", ".join(f"{n} [{lang}]" for n, lang in cc.expected_festivals(first, last_event)))
+        os.environ.setdefault("ANTHROPIC_API_KEY", "dry-run-no-calls")
+        from .agents import build_calendar_team
+        for agent in build_calendar_team().values():
+            print(f"Agent: {agent.role:<24} {agent.llm.model:<22} {', '.join(t.name for t in agent.tools)}")
+        return 0
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set. Use --dry-run to check without calling a model.", file=sys.stderr)
+        return 2
+    cal, events = cc.plan(start, args.months)
+    for path in cc.save(cal, events, start, args.months):
+        print(f"Saved {path}")
+    print(f"{len(cal.entries)} posts planned. Status: awaiting human approval.")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="starstell_crew")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -81,8 +111,12 @@ def main() -> int:
     q = sub.add_parser("publish", help="publish an approved blog (needs a Paperclip approval id)")
     q.add_argument("--task", required=True)
     q.add_argument("--approval-id")
+    c = sub.add_parser("calendar", help="plan the blog calendar around Hindu, Western and Indian dates; stops at human approval")
+    c.add_argument("--start", required=True, help="first month, YYYY-MM")
+    c.add_argument("--months", type=int, default=1, choices=range(1, 13), metavar="1-12")
+    c.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    return produce(args) if args.cmd == "produce" else publish(args)
+    return {"produce": produce, "publish": publish, "calendar": calendar}[args.cmd](args)
 
 
 if __name__ == "__main__":

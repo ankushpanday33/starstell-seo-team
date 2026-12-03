@@ -75,6 +75,6 @@ agents:
 excluded:
   - marketingskills: cro, popups, offers, paywalls, marketing-psychology, ads, ad-creative, cold-email   # conflict with StarsTell brand walls or out of scope
   - marketingskills: programmatic-seo   # risk of thin pages; revisit only with SME review
-  - claude-seo: seo-dataforseo          # OpenSEO is the single source of SEO data
+  - claude-seo: seo-dataforseo          # no DataForSEO (decisions 0004, 0005)
   - seomachine: .claude/skills/*        # copies of marketingskills
-  - seomachine: research_*.py, data_sources/modules/dataforseo.py   # overlap OpenSEO
+  - seomachine: research_*.py, data_sources/modules/dataforseo.py   # no DataForSEO (decisions 0004, 0005)

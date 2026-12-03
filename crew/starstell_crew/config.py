@@ -19,11 +19,6 @@ MODELS = {
 LANGUAGES = [("hi", "Hindi"), ("hi-Latn", "Hinglish"), ("mr", "Marathi"),
              ("ta", "Tamil"), ("te", "Telugu"), ("bn", "Bengali")]
 
-# OpenSEO's MCP endpoint, when self-hosted. Without it the research agents work from their own knowledge
-# and say so in their output.
-OPENSEO_MCP_URL = os.environ.get("OPENSEO_MCP_URL")
-OPENSEO_MCP_TOKEN = os.environ.get("OPENSEO_MCP_TOKEN")
-
 # Score gate (scoring/score_gate.py). SERYVON_PYTHON is the interpreter that has Seryvon installed.
 SCORE_THRESHOLD = float(os.environ.get("STARSTELL_SCORE_THRESHOLD", 90))
 SERYVON_PYTHON = os.environ.get("SERYVON_PYTHON")

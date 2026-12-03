@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from crewai import LLM, Agent
 
-from .config import LANGUAGES, MODELS, OPENSEO_MCP_TOKEN, OPENSEO_MCP_URL, brand_rules
-from .tools import bot_tool
+from .config import LANGUAGES, MODELS, brand_rules
+from .tools import GoogleAutocomplete, ReadPage, WebSearch, bot_tool
 
 _llms: dict[str, LLM] = {}
 
@@ -15,28 +15,22 @@ def llm(tier: str) -> LLM:
     return _llms[tier]
 
 
-def _openseo() -> list:
-    if not OPENSEO_MCP_URL:
-        return []
-    from crewai.mcp.config import MCPServerHTTP
-    headers = {"Authorization": f"Bearer {OPENSEO_MCP_TOKEN}"} if OPENSEO_MCP_TOKEN else None
-    return [MCPServerHTTP(url=OPENSEO_MCP_URL, headers=headers)]
-
-
 def _agent(role: str, goal: str, backstory: str, tier: str, **kw) -> Agent:
     return Agent(role=role, goal=goal, backstory=backstory + "\n\nSTARSTELL RULES (always apply):\n" + brand_rules(),
                  llm=llm(tier), allow_delegation=False, max_iter=15, verbose=False, **kw)
 
 
 def build_team() -> dict[str, Agent]:
-    seo_data = _openseo()
     team = {
         "keyword": _agent("Keyword Research", "Find the primary keyword per language and the long-tail around it.",
-                          "You research what people in India actually type, in English, Hindi, Hinglish and regional languages. "
-                          "If OpenSEO tools are available use them; otherwise say 'model knowledge, no volumes'.", "sonnet", mcps=seo_data),
+                          "You research what people in India actually type, in English, Hindi, Hinglish and regional languages, "
+                          "using Google Autocomplete in each language. There are no search volumes (no DataForSEO): rank ideas by "
+                          "how often they appear across autocomplete seeds and by fit with StarsTell.",
+                          "sonnet", tools=[GoogleAutocomplete()]),
         "competitor": _agent("Competitor Intel", "Study the pages ranking today and find what they all miss.",
                              "You read AstroTalk, AstroSage, Astroyogi, InstaAstro, AstroTak and the top 10. You never copy their text; "
-                             "you report structure, gaps and errors.", "sonnet", mcps=seo_data),
+                             "you report structure, gaps and errors. Find the top results with web search, then read each page.",
+                             "sonnet", tools=[WebSearch(), ReadPage()]),
         "brief": _agent("Content Brief", "Turn research into a brief a writer can follow without guessing.",
                         "You name one persona, an H2 outline, FAQs from People Also Ask, a length target and what to avoid.", "sonnet"),
         "vedic": _agent("Vedic Research", "Get accurate Vedic astrology knowledge for the article.",
@@ -66,3 +60,19 @@ def build_team() -> dict[str, Agent]:
             f"You are a native {name} writer. You do not translate word for word: you use the words {name} readers "
             "search and speak, local examples, and natural word order. You add no claims.", "opus")
     return team
+
+
+def build_calendar_team() -> dict[str, Agent]:
+    """The two agents that plan the content calendar (content_calendar.py)."""
+    return {
+        "vedic": _agent("Vedic Calendar Research", "Date every Hindu festival, vrat and astro event in the planning window.",
+                        "You know the Hindu lunar calendar (Purnimanta and Amanta), regional festivals across India and "
+                        "planetary transits. You ask the StarsTell Vedic bot first. Tithi dates move every year, so you "
+                        "mark every date as needing SME confirmation, and you never take a date from a competitor site.",
+                        "sonnet", tools=[bot_tool("vedic"), WebSearch()]),
+        "strategist": _agent("Content Strategist", "Turn the year's occasions and evergreen demand into a dated blog plan.",
+                             "You plan StarsTell's calendar around the Hindu calendar, Western and Indian holidays, zodiac "
+                             "seasons and astro events, publishing early enough to rank. You balance Vedic, Tarot and "
+                             "Numerology, give regional festivals to the right language, and never plan two posts on one keyword.",
+                             "opus", tools=[GoogleAutocomplete(), WebSearch()]),
+    }
