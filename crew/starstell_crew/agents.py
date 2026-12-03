@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from crewai import LLM, Agent
 
-from .config import LANGUAGES, MODELS, OPENSEO_MCP_TOKEN, OPENSEO_MCP_URL, brand_rules
+from .config import LANGUAGES, MODELS, brand_rules
 from .tools import GoogleAutocomplete, ReadPage, WebSearch, bot_tool
 
 _llms: dict[str, LLM] = {}
@@ -15,27 +15,18 @@ def llm(tier: str) -> LLM:
     return _llms[tier]
 
 
-def _openseo() -> list:
-    if not OPENSEO_MCP_URL:
-        return []
-    from crewai.mcp.config import MCPServerHTTP
-    headers = {"Authorization": f"Bearer {OPENSEO_MCP_TOKEN}"} if OPENSEO_MCP_TOKEN else None
-    return [MCPServerHTTP(url=OPENSEO_MCP_URL, headers=headers)]
-
-
 def _agent(role: str, goal: str, backstory: str, tier: str, **kw) -> Agent:
     return Agent(role=role, goal=goal, backstory=backstory + "\n\nSTARSTELL RULES (always apply):\n" + brand_rules(),
                  llm=llm(tier), allow_delegation=False, max_iter=15, verbose=False, **kw)
 
 
 def build_team() -> dict[str, Agent]:
-    seo_data = _openseo()
     team = {
         "keyword": _agent("Keyword Research", "Find the primary keyword per language and the long-tail around it.",
                           "You research what people in India actually type, in English, Hindi, Hinglish and regional languages, "
                           "using Google Autocomplete in each language. There are no search volumes (no DataForSEO): rank ideas by "
-                          "how often they appear across autocomplete seeds and by fit with StarsTell. Use Search Console tools, when "
-                          "available, for pages already live.", "sonnet", mcps=seo_data, tools=[GoogleAutocomplete()]),
+                          "how often they appear across autocomplete seeds and by fit with StarsTell.",
+                          "sonnet", tools=[GoogleAutocomplete()]),
         "competitor": _agent("Competitor Intel", "Study the pages ranking today and find what they all miss.",
                              "You read AstroTalk, AstroSage, Astroyogi, InstaAstro, AstroTak and the top 10. You never copy their text; "
                              "you report structure, gaps and errors. Find the top results with web search, then read each page.",

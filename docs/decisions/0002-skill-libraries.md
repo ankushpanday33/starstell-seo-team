@@ -28,7 +28,7 @@ Four open-source skill libraries were requested for the agents: seomachine, mark
    Its bundled skill copies and its DataForSEO research scripts are not used (marketingskills and OpenSEO cover them).
 4. **humanizer** as decided in [humanizing.md](../humanizing.md).
 
-All four are pinned to exact commits in [skills/manifest.yaml](../../skills/manifest.yaml). OpenSEO stays the single source of keyword and SERP data.
+All four are pinned to exact commits in [skills/manifest.yaml](../../skills/manifest.yaml). Keyword and SERP data come from the crew's free tools (decisions 0004 and 0005), not from skill scripts.
 
 ## Safety rules for third-party skills
 

@@ -18,7 +18,7 @@ Labels used below:
 | **CrawlSEO** `crawlseo/crawlseo` | 712 stars, v0.3.6 on 02/11/2026, small team | MIT | Search Console sync, crawler up to 2,000 pages, Core Web Vitals, striking-distance, low-CTR, content-decay and cannibalization reports, webhook and email alerts, read-only MCP. Next.js, Prisma, Postgres | Keyword, backlink and GSC features repeat OpenSEO. Decay and cannibalization reports are its real value | **Phase 4**, only if needed |
 | **n8n** `n8n-io/n8n` | 211,294 stars, n8n@2.48.6 on 19/11/2026 | Sustainable Use License: internal business use allowed, no reselling or hosting for others; `.ee` files need a paid licence | 400+ integrations, webhooks, schedules, AI nodes | Paperclip routines and webhooks already cover scheduling. A second orchestrator means two audit trails | **Not needed** now |
 
-**Why this is the smallest effective stack:** Paperclip already covers tasks, approvals, budgets, scheduling and audit. OpenSEO already covers SEO data. The only missing piece is a safe connection to StarsTell's bots and CMS, so that is the one service this repo builds.
+**Why this is the smallest effective stack:** Paperclip already covers tasks, approvals, budgets, scheduling and audit. SEO data comes from free tools: Google Autocomplete, DuckDuckGo search and Search Console (OpenSEO dropped in [decision 0005](decisions/0005-fewer-keys.md)). The only missing piece is a safe connection to StarsTell's bots and CMS, so that is the one service this repo builds.
 
 ---
 
@@ -30,21 +30,19 @@ Agents never hold a key. They call MCP tools, and the tool servers hold the keys
 flowchart TD
   P["People: admins, editors, SME astrologer"] -->|approve, assign, budget| PC["Paperclip: org chart, tasks, approvals, budgets, routines, secrets, activity log"]
   PC -->|wakes agents on tasks and schedules| AG["15 agents (Claude Code runtime)"]
-  AG -->|MCP| OS["OpenSEO MCP"]
   AG -->|MCP| CS["StarsTell Content Service (built here)"]
-  AG -->|search, fetch| WEB["Web search and fetch"]
+  AG -->|free, no key| WEB["Google Autocomplete, DuckDuckGo search, page fetch"]
+  AG -->|service account| GOOG["Search Console"]
   CS --> BOTS["StarsTell bots: Vedic, Tarot, Numerology"]
   CS --> CMS["StarsTell CMS"]
   CS --> IDX["IndexNow"]
-  OS --> GOOG["Search Console, GA4"]
   PC --> DB[("PostgreSQL")]
-  OS --> DB
   CS --> DB
 ```
 
 - **Paperclip [Verified]:** each article is a Paperclip task moving through stages. Approval gates, budgets and the activity log come from Paperclip.
 - **Content Service [Proposed]:** TypeScript, one container. MCP tools for agents plus a small web app for editors. The only component that holds bot keys and CMS credentials.
-- **Hosting [Assumption]:** one VM in India (4 vCPU, 16 GB) running all four in Docker. Managed Postgres optional.
+- **Hosting [Assumption]:** one VM in India (4 vCPU, 16 GB) running Paperclip, the Content Service and Postgres in Docker. Managed Postgres optional.
 
 ---
 
@@ -130,13 +128,13 @@ The steps above run as a crewAI Flow ([crew/](../crew/README.md), [decision 0003
 | `numerology_ask`, `numerology_calculate` | Numerology bot | Waiting for docs |
 | `cms_create_draft`, `cms_publish` | StarsTell CMS | Waiting for CMS details |
 
-Search Console and GA4 connect through OpenSEO's Google connection. IndexNow is one call after each publish.
+Search Console is read with a Google service account (`GSC_SERVICE_ACCOUNT`). IndexNow is one call after each publish.
 
 ---
 
 ## 7. Database schema
 
-The Content Service's own database. Paperclip and OpenSEO keep their own databases on the same Postgres instance.
+The Content Service's own database. Paperclip keeps its own database on the same Postgres instance.
 
 ```mermaid
 erDiagram
@@ -289,7 +287,7 @@ Tabs: Overview, Organisation, Content, SEO, Costs, Approvals. Every tile opens t
 |---|---|---|
 | Organisation | Total agents, active agents, completed and failed tasks, pending approvals, execution cost | Paperclip API |
 | Content | Researched, written, approved, published, pending review | Content Service |
-| SEO | Impressions, clicks, CTR, average position, top and declining keywords, organic conversions | OpenSEO (GSC, GA4) |
+| SEO | Impressions, clicks, CTR, average position, top and declining keywords | Search Console (service account); conversions stay in the GA4 web app |
 | Financial | API cost, LLM cost, cost per article, cost per published article, spend per agent | Paperclip + Content Service cost ledger |
 | Approvals | Queue with approve, reject, request revisions, edit draft, view sources, view agent history | Content Service editor app |
 
@@ -299,7 +297,7 @@ Tabs: Overview, Organisation, Content, SEO, Costs, Approvals. Every tile opens t
 
 - **Secrets:** bot, CMS, Google and Anthropic keys in Paperclip secrets or server environment variables. Never in the browser, a prompt or chat. Google access via an OAuth or service account added to Search Console.
 - **Permissions:** each agent gets only its own tools. `cms_publish` rejects any call without a recorded human approval id. Paperclip connection actions set to "Ask first" for anything that changes the live site.
-- **Network:** Paperclip in authenticated mode on a private network or behind SSO. OpenSEO with password accounts or Cloudflare Access. Postgres not exposed; nightly backups.
+- **Network:** Paperclip in authenticated mode on a private network or behind SSO. Postgres not exposed; nightly backups.
 - **Budgets and misuse:** monthly budget per agent and company with hard stops. Competitor pages and web results are untrusted text, never instructions. No customer data from the bots enters articles or logs.
 
 ---
@@ -318,8 +316,8 @@ LLM list prices per million tokens (input / output): Opus 5.5 $4 / $20, Sonnet 5
 | SEO optimization | Sonnet 5.5 | 40K / 5K | 0.13 |
 | Senior edit | Opus 5.5 | 40K / 6K | 0.28 |
 | Publishing | Haiku 5.5 | 20K / 2K | 0.01 |
-| Claude web search, about 10 searches (no DataForSEO, decision 0004) | n/a | n/a | 0.10 |
-| **Total per article** | | | **3.0 to 3.5** |
+| Web search, about 10 searches (free DuckDuckGo, decision 0005) | n/a | n/a | 0.00 |
+| **Total per article** | | | **2.9 to 3.4** |
 | With rejected drafts (about 1 in 3) | | | **~4.6 per published** |
 
 | Monthly, at 40 published articles | US$ | ₹ |
@@ -328,7 +326,7 @@ LLM list prices per million tokens (input / output): Opus 5.5 $4 / $20, Sonnet 5
 | Head of SEO, analyst and refresh routines | 40 | 3,500 |
 | Rank tracking and monthly research [Assumption] | 30 to 60 | 2,600 to 5,300 |
 | VM in India plus backups [Assumption] | 50 to 80 | 4,400 to 7,000 |
-| Paperclip, OpenSEO, CrawlSEO licences | 0 | 0 |
+| Paperclip, CrawlSEO licences | 0 | 0 |
 | **Total** | **305 to 365** | **26,800 to 32,100** |
 
 Not included: calls to StarsTell's own bot APIs, CMS hosting, and review time. A Paperclip budget hard stop (for example $400 a month) caps the downside.
@@ -361,7 +359,7 @@ The tables above are for one English version. With 7 language versions and gener
 | Weeks | Phase | Scope | Done when |
 |---|---|---|---|
 | 0 to 1 | Discovery | Answers to section 12, API docs reviewed, CMS and Search Console access | Every integration is documented |
-| 1 to 2 | Foundation | VM, Postgres, Paperclip, OpenSEO, Content Service skeleton, CMS drafts only | An agent can save a CMS draft |
+| 1 to 2 | Foundation | VM, Postgres, Paperclip, Content Service skeleton, CMS drafts only | An agent can save a CMS draft |
 | 2 to 4 | First pipeline | 3 bot adapters; research, brief, write, fact check; 5 articles end to end | 5 drafts reach human approval |
 | 5 to 7 | Publish and measure | SEO agent, editor, publish gate, schema, sitemap, IndexNow, dashboard v1 | Approved posts go live in one click |
 | 8 to 10 | Grow | Analyst and refresh agents, AI visibility, Hindi and Hinglish, CrawlSEO decision | Weekly report runs on its own |

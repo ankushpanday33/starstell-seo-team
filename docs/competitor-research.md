@@ -17,17 +17,17 @@ The list lives in the `competitors` table so the Head of SEO can add or drop dom
 
 ## 2. Monthly: domain-level keyword gap
 
-Owner: Competitor Intelligence agent. Tools: OpenSEO `get_domain_overview`, `get_domain_keyword_suggestions`, `get_backlinks_profile`.
+Owner: Competitor Intelligence agent. Tools: free web search (DuckDuckGo), page reader, Google Autocomplete, our Search Console.
 
-1. Pull each competitor's ranking keywords, positions and estimated traffic, split by Vedic, Tarot and Numerology.
-2. **Keyword gap:** keywords where at least 2 competitors rank in the top 10 and StarsTell does not rank at all.
-3. **Weak spots:** keywords where competitors rank only on thin or outdated pages.
-4. Score each gap on volume, difficulty, intent and fit with StarsTell (consultation intent scores higher).
+1. For each autocomplete topic in Vedic, Tarot and Numerology, search it and note which competitors show in the top 10.
+2. **Topic gap:** topics where at least 2 competitors show in the top 10 and StarsTell has no page (or no Search Console impressions).
+3. **Weak spots:** topics where competitors show only thin or outdated pages.
+4. Score each gap on intent, competitor coverage and fit with StarsTell (consultation intent scores higher). There are no volume or difficulty numbers.
 5. Hand the ranked list to the Keyword Research agent and Content Strategist.
 
 ## 3. Per article: top 10 study
 
-Owner: Competitor Intelligence agent, with Search Intent. Tools: OpenSEO `get_serp_results`, web fetch.
+Owner: Competitor Intelligence agent, with Search Intent. Tools: free web search (DuckDuckGo), page reader.
 
 For the article's primary keyword, record for each of the top 10 results:
 
@@ -69,4 +69,4 @@ Two tables are added to the Content Service database:
 
 ## 6. Cost note
 
-DataForSEO is not used (decision 0004). Top results come from Claude web search (about $0.01 per search, on the Anthropic key) and pages are read directly; keyword ideas come from Google Autocomplete. There are no search volume, difficulty or competitor-ranking numbers, so the monthly gap analysis compares topics and page coverage rather than traffic.
+DataForSEO is not used (decision 0004). Top results come from free DuckDuckGo search through the ddgs library, no key (decision 0005), and pages are read directly; keyword ideas come from Google Autocomplete. There are no search volume, difficulty or competitor-ranking numbers, so the monthly gap analysis compares topics and page coverage rather than traffic.

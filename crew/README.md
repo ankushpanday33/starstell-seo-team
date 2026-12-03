@@ -50,7 +50,7 @@ Check the whole team and flow without calling any model (draws `crew/out/flow.ht
 cd crew && python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology --dry-run
 ```
 
-Real run (needs `ANTHROPIC_API_KEY`; `SERYVON_PYTHON` for the score gate; `OPENSEO_MCP_URL` for live SEO data):
+Real run (needs `ANTHROPIC_API_KEY`; `SERYVON_PYTHON` for the score gate; web search and keyword ideas are free and need no key):
 
 ```bash
 cd crew && python -m starstell_crew.run produce --task ST-144 --topic "Life path number 7" --vertical numerology
@@ -71,6 +71,5 @@ python crew/tests/test_offline.py
 | Piece | Until then |
 |---|---|
 | StarsTell bots | The bot tool answers "not connected" and the knowledge agent marks its notes as model knowledge, which the fact checker then checks |
-| OpenSEO | Research agents work from model knowledge and say "no volumes" |
 | Image model | The Visual Designer outputs prompts and alt text, not images |
 | CMS | `publish` stops before sending anything |

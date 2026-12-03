@@ -4,11 +4,11 @@ Fifteen core agents plus 6 Language Writers and a Visual Designer (22 in all), a
 
 | # | Agent | Team | Model | Tools it can use | Produces | Cannot do |
 |---|---|---|---|---|---|---|
-| 0 | Head of SEO | Leadership | Opus 5.5 | OpenSEO read, Content Service read, Paperclip tasks | Monthly plan, approved opportunities, weekly report | Publish, edit drafts |
-| 1 | Keyword Research | SEO Research | Sonnet 5.5 | Google Autocomplete (free), Search Console via OpenSEO | Keyword ideas and clusters, no volumes | Create articles |
-| 2 | Competitor Intelligence | SEO Research | Sonnet 5.5 | Claude web search, page reader | Monthly keyword gap vs watched competitors, per-article top 10 study, gap note ([playbook](../docs/competitor-research.md)) | Write content, copy competitor text |
-| 3 | Search Intent | SEO Research | Sonnet 5.5 | Claude web search, Google Autocomplete | Format, questions, snippet targets | Write content |
-| 4 | Content Strategist | SEO Research | Opus 5.5 | Content Service clusters, OpenSEO saved keywords | Calendar, pillar map, cannibalization check | Publish |
+| 0 | Head of SEO | Leadership | Opus 5.5 | Search Console read, Content Service read, Paperclip tasks | Monthly plan, approved opportunities, weekly report | Publish, edit drafts |
+| 1 | Keyword Research | SEO Research | Sonnet 5.5 | Google Autocomplete (free), Search Console (service account) | Keyword ideas and clusters, no volumes | Create articles |
+| 2 | Competitor Intelligence | SEO Research | Sonnet 5.5 | Free web search (DuckDuckGo), page reader | Monthly keyword gap vs watched competitors, per-article top 10 study, gap note ([playbook](../docs/competitor-research.md)) | Write content, copy competitor text |
+| 3 | Search Intent | SEO Research | Sonnet 5.5 | Free web search (DuckDuckGo), Google Autocomplete | Format, questions, snippet targets | Write content |
+| 4 | Content Strategist | SEO Research | Opus 5.5 | Content Service clusters and saved keywords | Calendar, pillar map, cannibalization check | Publish |
 | 5 | Vedic Astrology Research | Domain Knowledge | Sonnet 5.5 | `vedic_*` tools only | Logged bot answers, terminology check | Call Tarot or Numerology tools |
 | 6 | Tarot Research | Domain Knowledge | Sonnet 5.5 | `tarot_*` tools only | Logged bot answers, card checks | Call other bots |
 | 7 | Numerology Research | Domain Knowledge | Sonnet 5.5 | `numerology_*` tools only | Logged answers, calculation checks | Call other bots |
@@ -20,5 +20,5 @@ Fifteen core agents plus 6 Language Writers and a Visual Designer (22 in all), a
 | 11 | Fact Checking | Content Production | Opus 5.5 | Claims table, bot logs, web search and fetch | Verdict per claim with evidence | Edit the draft |
 | 12 | Senior Editor | Content Production | Opus 5.5 | Draft, claims, brand rubric | Approve to human, or send back | Publish |
 | 13 | CMS Publishing | Publishing and Analytics | Haiku 5.5 | `cms_create_draft`, `cms_publish` (needs approval id) | CMS draft, live post, sitemap ping | Publish without a human approval |
-| 14 | SEO Performance Analyst | Publishing and Analytics | Sonnet 5.5 | OpenSEO GSC and GA4 tools, metrics tables | Daily metrics, weekly numbers | Edit content |
-| 15 | Content Refresh | Publishing and Analytics | Sonnet 5.5 | Metrics, articles, OpenSEO | Refresh tasks with reasons | Publish changes |
+| 14 | SEO Performance Analyst | Publishing and Analytics | Sonnet 5.5 | Search Console (service account), metrics tables | Daily metrics, weekly numbers | Edit content |
+| 15 | Content Refresh | Publishing and Analytics | Sonnet 5.5 | Metrics, articles, Search Console | Refresh tasks with reasons | Publish changes |
